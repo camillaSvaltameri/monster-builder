@@ -23,23 +23,71 @@ class Monster extends Phaser.Scene {
     }
 
     create() {
-        let my = this.my;   // create an alias to this.my for readability
+        let my = this.my;
 
-        // Create the main body sprite
-        //
-        // this.add.sprite(x,y, "{atlas key name}", "{name of sprite within atlas}")
-        //
-        // look in spritesheet_default.xml for the individual sprite names
-        // You can also download the asset pack and look in the PNG/default folder.
-        my.sprite.body = this.add.sprite(this.bodyX, this.bodyY, "monsterParts", "body_greenD.png");
+        this.sKey = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.S);
+        this.fKey = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.F);
+        this.aKey = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.A);
+        this.dKey = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.D);
+
+        // body first
+        my.sprite.body = this.add.sprite(this.bodyX, this.bodyY, "monsterParts", "body_darkD.png");
+
+        // horn/detail above head
+        my.sprite.horn = this.add.sprite(this.bodyX + 10, this.bodyY - 112, "monsterParts", "detail_white_antenna_large.png");
+
+        // arms
+        my.sprite.armL = this.add.sprite(this.bodyX + 85, this.bodyY + 30, "monsterParts", "arm_darkB.png");
+        my.sprite.armR = this.add.sprite(this.bodyX - 85, this.bodyY + 30, "monsterParts", "arm_darkB.png");
+        my.sprite.armR.flipX = true;
+
+        // legs
+        my.sprite.legL = this.add.sprite(this.bodyX - 35, this.bodyY + 130, "monsterParts", "leg_blueD.png");
+        my.sprite.legL.flipX = true;
+        my.sprite.legR = this.add.sprite(this.bodyX + 35, this.bodyY + 130, "monsterParts", "leg_blueD.png");
+
+        // face
+        my.sprite.eye = this.add.sprite(this.bodyX, this.bodyY - 35, "monsterParts", "eye_cute_light.png");
+        my.sprite.nose = this.add.sprite(this.bodyX, this.bodyY + 20, "monsterParts", "nose_brown.png");
+
+        // mouths
+        my.sprite.smile = this.add.sprite(this.bodyX, this.bodyY + 45, "monsterParts", "mouth_closed_happy.png");
+        my.sprite.fangs = this.add.sprite(this.bodyX, this.bodyY + 45, "monsterParts", "mouth_closed_fangs.png");
+
+        my.sprite.smile.visible = true;
+        my.sprite.fangs.visible = false;
+    }
+
 
         
-    }
 
     update() {
         let my = this.my;    // create an alias to this.my for readability
 
-       
+        // mouth switching
+        if (Phaser.Input.Keyboard.JustDown(this.sKey)) {
+            my.sprite.smile.visible = true;
+            my.sprite.fangs.visible = false;
+        }
+
+        if (Phaser.Input.Keyboard.JustDown(this.fKey)) {
+            my.sprite.smile.visible = false;
+            my.sprite.fangs.visible = true;
+        }
+
+        // movement
+        if (this.aKey.isDown) {
+            for (let part in my.sprite) {
+                my.sprite[part].x -= 2;
+            }
+        }
+
+        if (this.dKey.isDown) {
+            for (let part in my.sprite) {
+                my.sprite[part].x += 2;
+            }
+
+        }
     }
 
 }
